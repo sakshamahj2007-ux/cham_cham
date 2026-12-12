@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#081626">
 <title>Happy 19th Birthday, ChamCham! 🎂</title>
 <style>
@@ -21,14 +24,22 @@
   --white:#f5f8fc;
   --muted:#b8c8d8;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+html{
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+  overflow-x:hidden;
+}
 body{
   margin:0;
   background:var(--bg);
   color:var(--white);
   font-family:'DM Sans',sans-serif;
   overflow-x:hidden;
+  width:100%;
 }
 body:before{
   content:"";
@@ -42,19 +53,19 @@ body:before{
 }
 
 /* =========================================================
-   2. Fullscreen Fireworks Overlay Canvas
+   2. Fullscreen Fireworks Canvas Overlay
    ========================================================= */
 #fireworksCanvas{
   position:fixed;
   inset:0;
-  width:100vw;
-  height:100vh;
-  pointer-events:none;
+  width:100%;
+  height:100%;
   z-index:35;
+  pointer-events:none;
 }
 
 /* =========================================================
-   3. Sticky Navigation
+   3. Sticky Navigation (Desktop + Collapsible Mobile Menu)
    ========================================================= */
 nav{
   position:sticky;
@@ -63,73 +74,105 @@ nav{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:16px clamp(18px,5vw,64px);
-  background:#071321dd;
-  backdrop-filter:blur(14px);
+  padding:calc(10px + env(safe-area-inset-top)) clamp(16px,5vw,64px) 10px;
+  background:#071321eb;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid #ffffff1c;
 }
-.logo{font-weight:800;letter-spacing:.12em;color:var(--gold)}
-nav .links{display:flex;gap:22px}
-nav a{color:#e3edf6;text-decoration:none;font-size:.9rem;transition:color .2s}
-nav a:hover{color:var(--gold)}
+.logo{font-weight:800;letter-spacing:.12em;color:var(--gold);font-size:.95rem}
+.nav-toggle{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  padding:0;
+  border-radius:12px;
+  background:#ffffff14;
+  border:1px solid #ffffff2e;
+  color:var(--white);
+  font-size:1.25rem;
+  line-height:1;
+}
+nav .links{display:flex;gap:22px;align-items:center}
+nav a{
+  color:#e3edf6;
+  text-decoration:none;
+  font-size:.92rem;
+  font-weight:600;
+  transition:color .2s;
+}
+nav a:hover,
+nav a.active{color:var(--gold)}
 
 /* =========================================================
    4. Hero Section
    ========================================================= */
 .hero{
-  min-height:86vh;
+  min-height:86dvh;
   display:grid;
   place-items:center;
   text-align:center;
-  padding:64px 18px 50px;
+  padding:48px 18px 44px;
   position:relative;
   overflow:hidden;
 }
-.hero-inner{max-width:850px;position:relative;z-index:1}
-.tag{letter-spacing:.28em;font-size:.72rem;font-weight:800;color:var(--blue)}
+.hero-inner{max-width:850px;width:100%;position:relative;z-index:1}
+.tag{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  background:#69c4ff17;
+  border:1px solid #69c4ff38;
+  letter-spacing:.2em;
+  font-size:.72rem;
+  font-weight:800;
+  color:var(--blue);
+}
 .hero-icon{
-  font-size:clamp(4rem,9vw,6rem);
-  margin:18px 0;
+  font-size:clamp(3.6rem,9vw,6rem);
+  margin:16px 0 8px;
   filter:drop-shadow(0 12px 20px #0008);
   animation:float 3s ease-in-out infinite;
 }
-h1{font:800 clamp(3rem,9vw,6.7rem)/.98 'Playfair Display',serif;margin:10px 0}
+h1{font:800 clamp(2.45rem,11vw,6.7rem)/1.02 'Playfair Display',serif;margin:8px 0}
 h1 span{display:block;color:var(--gold);text-shadow:0 8px 30px #ffd36e33}
-#heroName{color:var(--blue);font-size:clamp(1.5rem,4vw,2.3rem);font-weight:800;margin-top:16px}
-.hero p{max-width:650px;margin:22px auto;color:#d3e0ec;line-height:1.85;font-size:1.04rem}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+#heroName{color:var(--blue);font-size:clamp(1.35rem,4.8vw,2.3rem);font-weight:800;margin-top:12px;letter-spacing:.04em}
+.hero p{max-width:650px;margin:18px auto;color:#d3e0ec;line-height:1.78;font-size:clamp(.95rem,2.6vw,1.05rem)}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
 button{
   font:700 .95rem 'DM Sans',sans-serif;
   border:0;
   border-radius:999px;
   padding:14px 24px;
+  min-height:48px;
   cursor:pointer;
+  touch-action:manipulation;
   transition:transform .2s, box-shadow .2s, background .2s;
 }
 button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0006}
-button:active{transform:translateY(-1px)}
+button:active{transform:scale(.97)}
 .primary{background:linear-gradient(100deg,var(--gold),#ffe9a8);color:#172337}
 .outline{background:#ffffff14;color:white;border:1px solid #ffffff44}
 .outline:hover{background:#ffffff22}
 
-section{padding:72px 20px;scroll-margin-top:65px}
-.wrap{max-width:1120px;margin:auto}
-.heading{text-align:center;font:800 clamp(2rem,5vw,3.4rem) 'Playfair Display',serif;margin:0 0 12px}
-.lead{text-align:center;color:var(--muted);max-width:650px;line-height:1.7;margin:0 auto 34px}
+section{padding:64px 18px;scroll-margin-top:68px}
+.wrap{max-width:1120px;margin:auto;width:100%}
+.heading{text-align:center;font:800 clamp(1.85rem,6.2vw,3.4rem)/1.12 'Playfair Display',serif;margin:0 0 12px}
+.lead{text-align:center;color:var(--muted);max-width:650px;line-height:1.7;font-size:clamp(.94rem,2.5vw,1.02rem);margin:0 auto 30px}
 
 /* =========================================================
-   5. Special Wish Feature Card
+   5. Squad Special Wish Card
    ========================================================= */
-.special-wish-section{
-  padding:30px 20px 60px;
-}
+.special-wish-section{padding:24px 18px 64px}
 .special-wish-card{
   position:relative;
   max-width:740px;
   margin:0 auto;
-  padding:38px clamp(22px,5vw,48px);
+  padding:38px clamp(20px,5vw,48px);
   border-radius:28px;
-  background:linear-gradient(145deg, rgba(255,211,110,0.13), rgba(255,107,157,0.09) 55%, rgba(16,36,58,0.85));
+  background:linear-gradient(145deg, rgba(255,211,110,0.13), rgba(255,107,157,0.09) 55%, rgba(16,36,58,0.88));
   border:1.5px solid rgba(255,211,110,0.45);
   box-shadow:0 24px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.2);
   text-align:center;
@@ -159,14 +202,14 @@ section{padding:72px 20px;scroll-margin-top:65px}
   margin-bottom:14px;
 }
 .special-wish-card h2{
-  font:800 clamp(1.7rem,4vw,2.5rem) 'Playfair Display',serif;
+  font:800 clamp(1.65rem,4.5vw,2.5rem)/1.18 'Playfair Display',serif;
   color:var(--gold);
   margin:0 0 20px;
   text-shadow:0 4px 20px rgba(255,211,110,0.25);
 }
 .special-wish-body{
-  font-size:clamp(1.06rem,2.3vw,1.22rem);
-  line-height:1.85;
+  font-size:clamp(1.03rem,2.4vw,1.22rem);
+  line-height:1.82;
   color:#f7fbff;
   margin:0 auto 22px;
   max-width:600px;
@@ -176,12 +219,12 @@ section{padding:72px 20px;scroll-margin-top:65px}
 .special-wish-note{
   display:inline-block;
   margin:4px 0 16px;
-  padding:10px 18px;
+  padding:11px 18px;
   border-radius:14px;
   background:rgba(255,255,255,0.08);
   border:1px dashed rgba(255,211,110,0.4);
   color:#ffe9a8;
-  font-size:clamp(.98rem,2.1vw,1.1rem);
+  font-size:clamp(.95rem,2.2vw,1.1rem);
   font-weight:600;
 }
 .special-wish-sign{
@@ -190,7 +233,7 @@ section{padding:72px 20px;scroll-margin-top:65px}
   padding-top:16px;
   border-top:1px solid rgba(255,255,255,0.18);
   font-weight:800;
-  font-size:1.08rem;
+  font-size:1.05rem;
   color:#ffd36e;
   letter-spacing:.02em;
 }
@@ -199,22 +242,21 @@ section{padding:72px 20px;scroll-margin-top:65px}
    6. Upgraded 3D Interactive Cake Scene
    ========================================================= */
 .cake-section{
-  padding:78px 20px;
+  padding:74px 18px;
   text-align:center;
   background:radial-gradient(ellipse at center,#18395799,transparent 70%);
 }
 .cake-stage{
   position:relative;
   max-width:580px;
-  margin:28px auto 0;
-  padding:36px 20px 32px;
-  background:linear-gradient(180deg, rgba(255,255,255,0.07), rgba(7,19,33,0.65));
+  margin:26px auto 0;
+  padding:34px 18px 30px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.07), rgba(7,19,33,0.68));
   border:1px solid rgba(255,255,255,0.22);
   border-radius:30px;
   box-shadow:0 24px 60px rgba(0,0,0,0.45);
   overflow:hidden;
 }
-
 .stage-glow{
   position:absolute;
   top:42%;
@@ -232,24 +274,20 @@ section{padding:72px 20px;scroll-margin-top:65px}
 .cake-arena{
   position:relative;
   width:340px;
-  height:275px;
-  margin:10px auto 12px;
+  height:265px;
+  margin:8px auto 14px;
   perspective:900px;
 }
-
 .cake-plate{
   position:absolute;
-  bottom:14px;
+  bottom:16px;
   left:50%;
   transform:translateX(-50%);
-  width:320px;
-  height:74px;
+  width:306px;
+  height:54px;
   border-radius:50%;
-  background:radial-gradient(ellipse at 50% 42%, #ffffff 0%, #dbe7f3 58%, #9cb3c9 88%, #6d869e 100%);
-  box-shadow:
-    0 14px 28px rgba(0,0,0,0.65),
-    0 4px 0 #5b738a,
-    inset 0 3px 8px rgba(255,255,255,0.9);
+  background:radial-gradient(ellipse at 50% 40%, #ffffff 0%, #dce8f4 58%, #9ab2c9 100%);
+  box-shadow:0 16px 32px rgba(0,0,0,0.58), inset 0 -4px 8px rgba(86,112,138,0.45);
   z-index:1;
 }
 .cake-plate::after{
@@ -266,6 +304,8 @@ section{padding:72px 20px;scroll-margin-top:65px}
   height:230px;
   margin:0 auto;
   z-index:3;
+  cursor:pointer;
+  touch-action:manipulation;
 }
 
 .cake-half{
@@ -282,7 +322,6 @@ section{padding:72px 20px;scroll-margin-top:65px}
   clip-path:polygon(49.8% -30%, 130% -30%, 130% 130%, 49.8% 130%);
   transform-origin:65% 85%;
 }
-
 .cake-3d.cut .left-half{transform:translate(-26px, 8px) rotate(-6deg)}
 .cake-3d.cut .right-half{transform:translate(26px, 8px) rotate(6deg)}
 
@@ -550,6 +589,48 @@ section{padding:72px 20px;scroll-margin-top:65px}
 .cake-3d.cut .flame-wrap{animation:flameBlowOut 0.45s cubic-bezier(.2,.8,.3,1) forwards}
 .cake-3d.cut .smoke{animation:smokeRise 1.6s ease-out 0.25s forwards}
 
+/* 3D Slicing Knife */
+.knife-3d{
+  position:absolute;
+  top:-16px;
+  left:50%;
+  display:flex;
+  align-items:center;
+  transform:translate(45px, -36px) rotate(-26deg);
+  opacity:0;
+  z-index:12;
+  pointer-events:none;
+}
+.knife-blade{
+  width:92px;
+  height:14px;
+  background:linear-gradient(180deg, #ffffff 0%, #cfdbe6 55%, #8fa3b5 100%);
+  border-radius:14px 2px 2px 4px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.45);
+}
+.knife-bolster{
+  width:6px;
+  height:18px;
+  background:#e6b85c;
+  border-radius:2px;
+}
+.knife-handle{
+  width:46px;
+  height:15px;
+  background:linear-gradient(180deg, #3c2418, #1c0f0a);
+  border-radius:3px 8px 8px 3px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.5);
+}
+.cake-3d.cutting .knife-3d{
+  animation:knifeSliceMotion 0.95s cubic-bezier(.22,.85,.28,1) forwards;
+}
+
+@keyframes knifeSliceMotion{
+  0%{opacity:0;transform:translate(50px,-42px) rotate(-28deg)}
+  25%{opacity:1;transform:translate(10px,-14px) rotate(-18deg)}
+  62%{opacity:1;transform:translate(-18px,88px) rotate(-6deg)}
+  100%{opacity:0;transform:translate(36px,72px) rotate(-20deg)}
+}
 @keyframes flameDance{
   0%{transform:translateX(-50%) rotate(-3deg) scale(0.97, 1.03)}
   50%{transform:translateX(-50%) rotate(2.5deg) scale(1.03, 0.96)}
@@ -561,78 +642,13 @@ section{padding:72px 20px;scroll-margin-top:65px}
 }
 @keyframes flameBlowOut{
   0%{opacity:1;transform:translateX(-50%) scale(1)}
-  35%{opacity:0.9;transform:translateX(-20%) skewX(-28deg) scale(1.15,0.65)}
-  100%{opacity:0;transform:translateX(15%) translateY(-16px) skewX(-40deg) scale(0.1)}
+  55%{opacity:0.6;transform:translateX(-30%) skewX(24deg) scale(0.7, 0.35)}
+  100%{opacity:0;transform:translateX(-15%) scale(0.1)}
 }
 @keyframes smokeRise{
-  0%{opacity:0;transform:translate(-50%, 0) scale(0.6)}
-  25%{opacity:0.75}
-  100%{opacity:0;transform:translate(-20%, -44px) scale(2.4)}
-}
-
-.knife-3d{
-  position:absolute;
-  top:-10px;
-  left:50%;
-  width:210px;
-  height:32px;
-  z-index:15;
-  pointer-events:none;
-  opacity:0;
-  transform:translate(45px, -45px) rotate(-36deg);
-  transform-origin:20% 50%;
-}
-.knife-blade{
-  position:absolute;
-  left:0;
-  top:8px;
-  width:138px;
-  height:16px;
-  background:linear-gradient(180deg, #ffffff 0%, #d6e3ef 45%, #8ea4b8 85%, #eef5fc 100%);
-  border-radius:100% 0 0 6px / 90% 0 0 6px;
-  box-shadow:0 4px 10px rgba(0,0,0,0.45);
-}
-.knife-bolster{
-  position:absolute;
-  left:136px;
-  top:7px;
-  width:8px;
-  height:18px;
-  background:linear-gradient(180deg,#ffe08a,#b98126);
-  border-radius:2px;
-}
-.knife-handle{
-  position:absolute;
-  left:143px;
-  top:6px;
-  width:64px;
-  height:20px;
-  background:linear-gradient(180deg,#593222,#2e170e);
-  border-radius:3px 10px 10px 3px;
-  box-shadow:inset 0 2px 3px rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.45);
-}
-.knife-handle::before{
-  content:"";
-  position:absolute;
-  top:8px;
-  left:14px;
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:#ffd36e;
-  box-shadow:18px 0 0 #ffd36e, 36px 0 0 #ffd36e;
-}
-
-.cake-3d.cutting .knife-3d{
-  animation:knifeSliceMotion 1.15s cubic-bezier(.35,.05,.25,1) forwards;
-}
-
-@keyframes knifeSliceMotion{
-  0%{opacity:0;transform:translate(55px, -48px) rotate(-38deg)}
-  18%{opacity:1;transform:translate(20px, -18px) rotate(-32deg)}
-  55%{opacity:1;transform:translate(-18px, 95px) rotate(-14deg)}
-  82%{opacity:1;transform:translate(-24px, 118px) rotate(-8deg)}
-  100%{opacity:0;transform:translate(-40px, 130px) rotate(-5deg)}
+  0%{opacity:0;transform:translate(-50%, 0) scale(0.7)}
+  25%{opacity:0.65}
+  100%{opacity:0;transform:translate(-25%, -42px) scale(2.4)}
 }
 
 .cake-actions{
@@ -640,108 +656,235 @@ section{padding:72px 20px;scroll-margin-top:65px}
   justify-content:center;
   gap:12px;
   flex-wrap:wrap;
-  margin-top:16px;
+  margin-top:8px;
 }
 .cake-status{
-  color:#ffd36e;
+  margin:16px 0 4px;
   font-weight:700;
-  font-size:1.05rem;
-  margin:18px 0 0;
-  min-height:1.5em;
+  font-size:1.04rem;
+  color:var(--gold);
+}
+.cake-tap-hint{
+  margin:6px 0 0;
+  font-size:.82rem;
+  color:var(--muted);
 }
 
 /* =========================================================
-   7. Memory Photo Grid, Videos & Squad Wishes
+   7. Memory Lane Gallery, Videos & Birthday Wishes
    ========================================================= */
-.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.memory-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
 .memory{
   position:relative;
-  overflow:hidden;
-  border-radius:20px;
-  background:#132a42;
-  border:1px solid #ffffff20;
-  cursor:pointer;
-  min-height:240px;
   margin:0;
-  box-shadow:0 12px 32px #0003;
+  border-radius:20px;
+  overflow:hidden;
+  background:var(--panel);
+  border:1px solid #ffffff20;
+  box-shadow:0 16px 36px rgba(0,0,0,0.38);
+  aspect-ratio:4/5;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:transform .28s ease, border-color .28s ease;
+}
+.memory:hover{
+  transform:translateY(-5px);
+  border-color:rgba(255,211,110,0.55);
+}
+.memory::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, transparent 52%, rgba(7,19,33,0.92) 100%);
+  pointer-events:none;
 }
 .memory img{
   width:100%;
   height:100%;
-  min-height:260px;
-  max-height:390px;
-  display:block;
   object-fit:cover;
-  transition:transform .45s;
+  display:block;
+  transition:transform .45s ease;
 }
-.memory:hover img{transform:scale(1.055)}
-.memory img.top{object-position:center 22%}
-.memory:after{
-  content:"";
+.memory img.top{object-position:center top}
+.memory:hover img{transform:scale(1.05)}
+.memory span{
   position:absolute;
-  inset:55% 0 0;
-  background:linear-gradient(transparent,#071321bb);
-  pointer-events:none;
+  bottom:14px;
+  left:16px;
+  right:16px;
+  z-index:2;
+  font-weight:700;
+  font-size:.96rem;
+  color:var(--white);
+  text-shadow:0 2px 10px rgba(0,0,0,0.8);
 }
-.memory span{position:absolute;z-index:1;bottom:14px;left:16px;font-weight:700;color:white}
 
-.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.video-card{background:#ffffff0d;border:1px solid #ffffff20;border-radius:20px;padding:12px}
-video{display:block;width:100%;max-height:440px;border-radius:13px;background:#000;object-fit:contain}
-.video-card p{color:#d5e3ef;margin:12px 5px 5px;font-weight:600}
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+}
+.video-card{
+  background:linear-gradient(160deg, rgba(255,255,255,0.07), rgba(16,36,58,0.85));
+  border:1px solid #ffffff22;
+  border-radius:22px;
+  padding:14px;
+  box-shadow:0 18px 42px rgba(0,0,0,0.38);
+}
+.video-card video{
+  width:100%;
+  border-radius:14px;
+  background:#040c16;
+  display:block;
+  max-height:420px;
+}
+.video-card p{
+  margin:12px 4px 4px;
+  font-weight:600;
+  font-size:.95rem;
+  color:#e5eff8;
+}
 
-.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wishes{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
 .wish{
-  padding:25px 20px;
-  border-radius:18px;
-  background:linear-gradient(145deg,#ffffff17,#ffffff08);
+  padding:28px 24px;
+  border-radius:24px;
+  background:linear-gradient(155deg, rgba(255,255,255,0.07), rgba(16,36,58,0.82));
   border:1px solid #ffffff20;
-  text-align:center;
-  transition:transform .25s, border-color .25s;
+  box-shadow:0 16px 36px rgba(0,0,0,0.32);
+  transition:transform .25s ease, border-color .25s ease;
 }
-.wish:hover{transform:translateY(-4px);border-color:rgba(255,211,110,0.45)}
-.wish .emoji{font-size:2.2rem}
-.wish h3{color:var(--gold);margin:12px 0 8px}
-.wish p{color:#c7d6e4;line-height:1.65;font-size:.93rem;margin:0}
+.wish:hover{
+  transform:translateY(-4px);
+  border-color:rgba(105,196,255,0.45);
+}
+.wish .emoji{
+  font-size:2.1rem;
+  margin-bottom:12px;
+}
+.wish h3{
+  margin:0 0 8px;
+  font-size:1.18rem;
+  color:var(--gold);
+}
+.wish p{
+  margin:0;
+  color:#d3e0ec;
+  line-height:1.68;
+  font-size:.95rem;
+}
 
-footer{text-align:center;padding:30px 15px;border-top:1px solid #ffffff1c;color:#aebfd0}
+footer{
+  text-align:center;
+  padding:28px 16px calc(32px + env(safe-area-inset-bottom));
+  border-top:1px solid #ffffff1c;
+  color:#aebfd0;
+  font-size:.92rem;
+}
 
 /* =========================================================
-   8. Lightbox Modal, Toast & Confetti Particles
+   8. Mobile Thumb-Friendly Quick Dock
+   ========================================================= */
+.mobile-dock{
+  display:none;
+}
+
+/* =========================================================
+   9. Lightbox Modal, Toast & Confetti Particles
    ========================================================= */
 .lightbox{
   display:none;
   position:fixed;
   inset:0;
   z-index:45;
-  background:#02060dee;
+  background:#02060df5;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
   align-items:center;
   justify-content:center;
   flex-direction:column;
   gap:14px;
-  padding:24px;
+  padding:calc(64px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  touch-action:pan-y;
 }
 .lightbox.open{display:flex}
-.lightbox img{max-width:min(92vw,1000px);max-height:80vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px #000}
-.lightbox-caption{color:var(--gold);font-weight:700;font-size:1.05rem;text-align:center}
-.close{position:absolute;top:18px;right:22px;background:#ffffff20;color:white;font-size:1.4rem;padding:8px 15px}
+.lightbox-stage{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  max-width:1020px;
+}
+.lightbox img{
+  max-width:min(92vw,960px);
+  max-height:70dvh;
+  object-fit:contain;
+  border-radius:16px;
+  box-shadow:0 20px 60px #000;
+  user-select:none;
+}
+.lightbox-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:46px;
+  height:46px;
+  padding:0;
+  border-radius:50%;
+  background:#071321cc;
+  border:1px solid #ffffff44;
+  color:#fff;
+  font-size:1.4rem;
+  display:grid;
+  place-items:center;
+  z-index:2;
+}
+.lightbox-prev{left:6px}
+.lightbox-next{right:6px}
+.lightbox-caption{color:var(--gold);font-weight:700;font-size:1rem;text-align:center;padding-inline:12px}
+.lightbox-hint{color:var(--muted);font-size:.8rem;letter-spacing:.04em}
+.close{
+  position:absolute;
+  top:calc(14px + env(safe-area-inset-top));
+  right:16px;
+  width:44px;
+  height:44px;
+  background:#ffffff24;
+  border:1px solid #ffffff33;
+  color:white;
+  font-size:1.25rem;
+  padding:0;
+  display:grid;
+  place-items:center;
+}
 
 .toast{
   position:fixed;
   z-index:50;
-  bottom:22px;
+  bottom:calc(18px + env(safe-area-inset-bottom));
   left:50%;
   transform:translate(-50%,20px);
   opacity:0;
   background:#fff;
   color:#10243a;
-  padding:12px 22px;
+  padding:12px 20px;
   border-radius:30px;
   font-weight:700;
+  font-size:.9rem;
   transition:.25s;
   text-align:center;
-  max-width:90%;
-  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  width:max-content;
+  max-width:calc(100vw - 28px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.45);
   pointer-events:none;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -751,19 +894,182 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid #ffffff1c;color:
 @keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
 
 /* =========================================================
-   9. Responsive Media Queries
+   10. Responsive & Mobile Optimization Breakpoints
    ========================================================= */
 @media(max-width:760px){
-  .memory-grid{grid-template-columns:repeat(2,1fr)}
-  .wishes{grid-template-columns:1fr}
-  .video-grid{grid-template-columns:1fr}
-  nav{align-items:flex-start;gap:12px;flex-direction:column}
-  nav .links{gap:15px;flex-wrap:wrap}
+  .nav-toggle{display:inline-flex}
+  nav .links{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+    padding:14px 16px 18px;
+    background:#071321fa;
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid #ffffff24;
+    box-shadow:0 20px 40px rgba(0,0,0,0.55);
+  }
+  nav .links.open{display:flex}
+  nav .links a{
+    display:flex;
+    align-items:center;
+    min-height:46px;
+    padding:10px 16px;
+    border-radius:12px;
+    background:#ffffff0d;
+    border:1px solid #ffffff14;
+    font-size:.98rem;
+  }
+  .hero{
+    min-height:calc(100svh - 66px);
+    padding:28px 16px 36px;
+  }
+  .tag{
+    letter-spacing:.14em;
+    font-size:.68rem;
+    padding:5px 12px;
+  }
+  .hero p{
+    margin:14px auto;
+    line-height:1.68;
+  }
+  section{padding:48px 16px;scroll-margin-top:64px}
+  .special-wish-section{padding:16px 16px 46px}
+  .special-wish-card{
+    padding:26px 18px;
+    border-radius:22px;
+  }
+  .special-wish-note{
+    display:block;
+    width:100%;
+    padding:11px 14px;
+  }
+  .memory-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .memory{
+    border-radius:16px;
+  }
+  .memory span{
+    bottom:10px;
+    left:11px;
+    right:11px;
+    font-size:.84rem;
+    line-height:1.3;
+  }
+  .wishes{grid-template-columns:1fr;gap:14px}
+  .wish{padding:22px 18px;border-radius:20px}
+  .video-grid{grid-template-columns:1fr;gap:16px}
+  .video-card{padding:12px;border-radius:18px}
+  .video-card video{max-height:62dvh}
+
+  /* Thumb-Friendly Floating Mobile Quick Dock */
+  .mobile-dock{
+    position:fixed;
+    left:50%;
+    bottom:calc(12px + env(safe-area-inset-bottom));
+    transform:translateX(-50%);
+    z-index:30;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+    width:min(420px, calc(100vw - 24px));
+    padding:6px;
+    border-radius:999px;
+    background:#081626eb;
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border:1px solid #ffffff2b;
+    box-shadow:0 14px 34px rgba(0,0,0,0.62);
+  }
+  .mobile-dock a,
+  .mobile-dock button{
+    flex:1;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:40px;
+    padding:8px 10px;
+    border-radius:999px;
+    font-size:.78rem;
+    font-weight:700;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .mobile-dock a{
+    color:#e6f0fa;
+    background:#ffffff0d;
+  }
+  .mobile-dock a:active{
+    background:#ffffff22;
+  }
+  .mobile-dock button{
+    background:linear-gradient(100deg,var(--gold),#ffe9a8);
+    color:#172337;
+  }
+  .toast{
+    bottom:calc(72px + env(safe-area-inset-bottom));
+  }
+  footer{
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  }
 }
-@media(max-width:430px){
+@media(max-width:460px){
+  .actions{
+    flex-direction:column;
+    width:100%;
+    gap:10px;
+  }
+  .actions button{width:100%}
+  .cake-stage{
+    padding:26px 12px 24px;
+    border-radius:24px;
+  }
+  .cake-arena{
+    left:50%;
+    margin:2px 0 -30px;
+    transform:translateX(-50%) scale(0.84);
+    transform-origin:top center;
+  }
+  .cake-actions{
+    flex-direction:column;
+    padding-inline:6px;
+    gap:10px;
+  }
+  .cake-actions button{width:100%}
+  .lightbox-nav{
+    width:42px;
+    height:42px;
+    font-size:1.2rem;
+    background:#071321e6;
+  }
+}
+@media(max-width:360px){
   .memory-grid{grid-template-columns:1fr}
-  .memory img{max-height:440px}
-  .cake-arena{transform:scale(0.88);transform-origin:center top;margin-bottom:-20px}
+  .memory{aspect-ratio:4/4.2}
+  .cake-arena{
+    margin:0 0 -52px;
+    transform:translateX(-50%) scale(0.75);
+  }
+  .mobile-dock a,
+  .mobile-dock button{
+    font-size:.72rem;
+    padding:8px 6px;
+  }
+}
+@media(max-height:520px) and (orientation:landscape){
+  .hero{min-height:auto;padding:24px 18px}
+  .hero-icon{font-size:2.8rem;margin:8px 0}
+  h1{font-size:clamp(2rem,6vw,3.4rem)}
+  .mobile-dock{display:none}
+  footer{padding-bottom:28px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -776,9 +1082,10 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid #ffffff1c;color:
 <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
 
 <!-- Sticky Navigation -->
-<nav>
+<nav id="mainNav">
   <div class="logo">⚡ BIRTHDAY MODE</div>
-  <div class="links">
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  <div class="links" id="navLinks">
     <a href="#home">Home</a>
     <a href="#special-wish">Special Wish</a>
     <a href="#cake">Cake</a>
@@ -797,8 +1104,8 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid #ffffff1c;color:
     <div id="heroName">CHAMCHAM 🏆</div>
     <p id="heroMessage">Another year older, another year more legendary. Here's to great friends, unforgettable memories, big dreams and all the wins waiting ahead. Keep being your awesome self!</p>
     <div class="actions">
-      <button class="primary" id="celebrate">🎉 LET'S CELEBRATE</button>
-      <button class="outline" id="surprise">💌 OPEN YOUR SURPRISE</button>
+      <button class="primary" id="celebrate" type="button">🎉 LET'S CELEBRATE</button>
+      <button class="outline" id="surprise" type="button">💌 OPEN YOUR SURPRISE</button>
     </div>
   </div>
 </header>
@@ -901,6 +1208,7 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid #ffffff1c;color:
         <button class="outline" id="replayCake">↻ REPLAY</button>
       </div>
       <p class="cake-status" id="cakeMessage">19 looks good on you, ChamCham! 🎉</p>
+      <p class="cake-tap-hint">👆 Tap the cake or button above to make your wish</p>
     </div>
   </div>
 </section>
@@ -993,11 +1301,24 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid #ffffff1c;color:
   <p>Made with ❤️ &amp; pure chaos for <strong>ChamCham's 19th Birthday</strong> 🎉</p>
 </footer>
 
+<!-- Mobile Thumb-Friendly Quick Dock -->
+<div class="mobile-dock" id="mobileDock" aria-label="Quick mobile actions">
+  <a href="#special-wish">💌 Wish</a>
+  <a href="#cake">🎂 Cake</a>
+  <a href="#memories">📸 Photos</a>
+  <button type="button" id="mobileBoomBtn">🎆 Boom</button>
+</div>
+
 <!-- Photo Lightbox Modal -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded photo view">
-  <button class="close" id="closeLightbox" aria-label="Close photo">✕</button>
-  <img id="lightboxImg" src="" alt="Expanded memory">
+  <button class="close" id="closeLightbox" type="button" aria-label="Close photo">✕</button>
+  <div class="lightbox-stage">
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous photo">‹</button>
+    <img id="lightboxImg" src="" alt="Expanded memory">
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next photo">›</button>
+  </div>
   <div class="lightbox-caption" id="lightboxCaption"></div>
+  <div class="lightbox-hint" id="lightboxHint">Swipe left or right to browse</div>
 </div>
 
 <!-- Notification Toast -->
@@ -1005,7 +1326,45 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid #ffffff1c;color:
 
 <script>
 /* =========================================================
-   1. Toast Notification Helper (Replaces alert)
+   0. Mobile Navigation Drawer Toggle
+   ========================================================= */
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+function closeMobileNav() {
+  if (!navLinks || !navToggle) return;
+  navLinks.classList.remove('open');
+  navToggle.setAttribute('aria-expanded', 'false');
+  navToggle.textContent = '☰';
+}
+
+if (navToggle && navLinks) {
+  navToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    navToggle.textContent = isOpen ? '✕' : '☰';
+  });
+
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMobileNav);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && e.target !== navToggle) {
+      closeMobileNav();
+    }
+  });
+
+  window.addEventListener('scroll', () => {
+    if (navLinks.classList.contains('open')) {
+      closeMobileNav();
+    }
+  }, { passive: true });
+}
+
+/* =========================================================
+   1. Toast Notification Helper
    ========================================================= */
 const toastEl = document.getElementById('toast');
 let toastTimer = null;
@@ -1032,7 +1391,6 @@ function playCelebrationChime() {
     if (!audioCtx) audioCtx = new AudioContextClass();
     if (audioCtx.state === 'suspended') audioCtx.resume();
 
-    // Cheerful "Happy Birthday" opening motif notes (C4, C4, D4, C4, F4, E4)
     const notes = [
       { freq: 261.63, time: 0.00, dur: 0.22 },
       { freq: 261.63, time: 0.26, dur: 0.22 },
@@ -1100,8 +1458,14 @@ const sparks = [];
 
 function resizeFireworksCanvas() {
   if (!fwCanvas) return;
-  fwWidth = fwCanvas.width = window.innerWidth;
-  fwHeight = fwCanvas.height = window.innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  fwWidth = window.innerWidth;
+  fwHeight = window.innerHeight;
+  fwCanvas.width = Math.floor(fwWidth * dpr);
+  fwCanvas.height = Math.floor(fwHeight * dpr);
+  if (fwCtx) {
+    fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
 }
 window.addEventListener('resize', resizeFireworksCanvas);
 resizeFireworksCanvas();
@@ -1119,7 +1483,7 @@ function spawnRocket(targetX, targetY) {
 }
 
 function explodeFirework(x, y, color) {
-  const count = 48;
+  const count = fwWidth < 600 ? 32 : 48;
   for (let i = 0; i < count; i++) {
     const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
     const velocity = 1.6 + Math.random() * 4.4;
@@ -1148,7 +1512,6 @@ function animateFireworks() {
   if (!fwCtx) return;
   fwCtx.clearRect(0, 0, fwWidth, fwHeight);
 
-  // Update & draw ascending rockets
   for (let i = rockets.length - 1; i >= 0; i--) {
     const r = rockets[i];
     const dx = r.tx - r.x;
@@ -1168,12 +1531,11 @@ function animateFireworks() {
     }
   }
 
-  // Update & draw explosion sparks
   for (let i = sparks.length - 1; i >= 0; i--) {
     const s = sparks[i];
     s.x += s.vx;
     s.y += s.vy;
-    s.vy += 0.045; // subtle gravity
+    s.vy += 0.045;
     s.vx *= 0.985;
     s.alpha -= s.decay;
 
@@ -1231,31 +1593,34 @@ const replayCakeBtn = document.getElementById('replayCake');
 const cakeMessage = document.getElementById('cakeMessage');
 let isCakeCut = false;
 
-if (cutCakeBtn && birthdayCake) {
-  cutCakeBtn.addEventListener('click', () => {
-    if (isCakeCut) {
-      launchConfetti(50);
-      launchFireworksSalvo(3);
-      showToast('🎂 Cake is already sliced! Hit Replay to light the candles again.');
-      return;
+function handleCakeSlice() {
+  if (!birthdayCake) return;
+  if (isCakeCut) {
+    launchConfetti(50);
+    launchFireworksSalvo(3);
+    showToast('🎂 Cake is already sliced! Hit Replay to light the candles again.');
+    return;
+  }
+
+  isCakeCut = true;
+  birthdayCake.classList.add('cutting');
+  playCelebrationChime();
+
+  setTimeout(() => {
+    birthdayCake.classList.add('cut');
+    if (cakeStage) cakeStage.classList.add('is-cut');
+    if (cakeMessage) {
+      cakeMessage.textContent = '✨ Wish made! Happy 19th Birthday, ChamCham! 🎂🥳';
     }
+    launchConfetti(95);
+    launchFireworksSalvo(6);
+    showToast('🎂 Happy 19th Birthday, ChamCham! Make it legendary!');
+  }, 560);
+}
 
-    isCakeCut = true;
-    birthdayCake.classList.add('cutting');
-    playCelebrationChime();
-
-    // Sync cake split & candle blow-out with downward knife motion
-    setTimeout(() => {
-      birthdayCake.classList.add('cut');
-      if (cakeStage) cakeStage.classList.add('is-cut');
-      if (cakeMessage) {
-        cakeMessage.textContent = '✨ Wish made! Happy 19th Birthday, ChamCham! 🎂🥳';
-      }
-      launchConfetti(95);
-      launchFireworksSalvo(6);
-      showToast('🎂 Happy 19th Birthday, ChamCham! Make it legendary!');
-    }, 560);
-  });
+if (cutCakeBtn && birthdayCake) {
+  cutCakeBtn.addEventListener('click', handleCakeSlice);
+  birthdayCake.addEventListener('click', handleCakeSlice);
 }
 
 if (replayCakeBtn && birthdayCake) {
@@ -1271,48 +1636,63 @@ if (replayCakeBtn && birthdayCake) {
 }
 
 /* =========================================================
-   7. Memory Lane Photo Lightbox Modal
+   7. Memory Lane Photo Lightbox Modal (with Mobile Swipe)
    ========================================================= */
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxHint = document.getElementById('lightboxHint');
 const closeLightboxBtn = document.getElementById('closeLightbox');
+const lightboxPrevBtn = document.getElementById('lightboxPrev');
+const lightboxNextBtn = document.getElementById('lightboxNext');
+const memoryCards = Array.from(document.querySelectorAll('.memory'));
+let currentMemoryIdx = 0;
+let touchStartX = 0;
+let touchStartY = 0;
 
-document.querySelectorAll('.memory').forEach((card) => {
+function renderLightboxItem(index) {
+  if (!memoryCards.length || !lightboxImg) return;
+  currentMemoryIdx = (index + memoryCards.length) % memoryCards.length;
+  const card = memoryCards[currentMemoryIdx];
+  const img = card.querySelector('img');
+  const caption = card.querySelector('span');
+  if (!img) return;
+
+  lightboxImg.src = img.currentSrc || img.src;
+  lightboxImg.alt = img.alt || 'Memory photo';
+  if (lightboxCaption) {
+    lightboxCaption.textContent = caption ? caption.textContent : '';
+  }
+  if (lightboxHint) {
+    lightboxHint.textContent = `Photo ${currentMemoryIdx + 1} of ${memoryCards.length} • Swipe to browse`;
+  }
+}
+
+memoryCards.forEach((card, idx) => {
   card.addEventListener('click', () => {
-    const img = card.querySelector('img');
-    const caption = card.querySelector('span');
-    if (!img || !lightbox || !lightboxImg) return;
-
-    lightboxImg.src = img.currentSrc || img.src;
-    lightboxImg.alt = img.alt || 'Memory photo';
-    if (lightboxCaption) {
-      lightboxCaption.textContent = caption ? caption.textContent : '';
-    }
+    if (!lightbox) return;
+    renderLightboxItem(idx);
     lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
   });
 });
 
 function closeLightbox() {
   if (!lightbox) return;
   lightbox.classList.remove('open');
+  document.body.style.overflow = '';
 }
-
-if (closeLightboxBtn) {
-  closeLightboxBtn.addEventListener('click', closeLightbox);
-}
-
-if (lightbox) {
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
+// ... existing code ... -->
+// Mobile quick dock celebration trigger
+const mobileBoomBtn = document.getElementById('mobileBoomBtn');
+if (mobileBoomBtn) {
+  mobileBoomBtn.addEventListener('click', () => {
+    launchConfetti(80);
+    launchFireworksSalvo(5);
+    playCelebrationChime();
+    showToast('🎆 Level 19 fireworks for ChamCham!');
   });
 }
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
-    closeLightbox();
-  }
-});
 
 // Launch a subtle welcome burst after page load
 window.addEventListener('load', () => {
